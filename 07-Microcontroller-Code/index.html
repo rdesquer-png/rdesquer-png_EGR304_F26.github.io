@@ -26,7 +26,7 @@
 
     
       
-        <title>Microcontroller Code - EGR 304 Ruben Esquer Data Sheet</title>
+        <title>Index - EGR 304 Ruben Esquer Data Sheet</title>
       
     
     
@@ -90,7 +90,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#microcontroller-code" class="md-skip">
+        <a href="#title-microcontroller" class="md-skip">
           Skip to content
         </a>
       
@@ -125,7 +125,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Microcontroller Code
+              Index
             
           </span>
         </div>
@@ -858,8 +858,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -868,29 +866,89 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#subsystem-overview" class="md-nav__link">
+  <a href="#title-microcontroller" class="md-nav__link">
     <span class="md-ellipsis">
-      Subsystem Overview
+      title: Microcontroller
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#hardware-verification" class="md-nav__link">
+  <a href="#microcontroller" class="md-nav__link">
     <span class="md-ellipsis">
-      Hardware Verification
+      Microcontroller
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Microcontroller">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#source-code" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#pin-configuration" class="md-nav__link">
     <span class="md-ellipsis">
-      Source Code
+      Pin Configuration
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#h-bridge-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      H-Bridge Control
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microcontroller-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      Microcontroller Code
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Code Explanation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Operation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#system-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      System Integration
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -917,20 +975,147 @@
   
 
 
-<h1 id="microcontroller-code">Microcontroller Code</h1>
-<h2 id="subsystem-overview">Subsystem Overview</h2>
-<p>The microcontroller controls a linear actuator through an H-bridge motor driver for the automated laundry folding device.</p>
-<h2 id="hardware-verification">Hardware Verification</h2>
-<p>The code is designed to:</p>
-<ul>
-<li>Extend the linear actuator.</li>
-<li>Retract the linear actuator.</li>
-<li>Change actuator direction based on a digital input.</li>
-<li>Control a status LED.</li>
-</ul>
-<p>Physical hardware verification is pending.</p>
-<h2 id="source-code">Source Code</h2>
-<p><a href="Microcontroller-Code.zip">Download MPLAB X Project (.zip)</a></p>
+<hr>
+<h2 id="title-microcontroller">title: Microcontroller</h2>
+<h1 id="microcontroller">Microcontroller</h1>
+<h2 id="overview">Overview</h2>
+<p>The PIC18F57Q43 microcontroller controls the linear actuator subsystem of the automated laundry folding device. The microcontroller sends digital signals to the H-bridge to control the extension and retraction of the actuator.</p>
+<h2 id="pin-configuration">Pin Configuration</h2>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Direction</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF0</td>
+<td>Output</td>
+<td>Actuator extension</td>
+</tr>
+<tr>
+<td>RF1</td>
+<td>Output</td>
+<td>Actuator retraction</td>
+</tr>
+</tbody>
+</table>
+<h2 id="h-bridge-control">H-Bridge Control</h2>
+<table>
+<thead>
+<tr>
+<th>RF0</th>
+<th>RF1</th>
+<th>Actuator Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>Stop</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>Extend</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>Retract</td>
+</tr>
+</tbody>
+</table>
+<h2 id="microcontroller-code">Microcontroller Code</h2>
+<p>The following proposed code was developed for MPLAB X using the XC8 compiler and MCC configuration.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"mcc_generated_files/system/system.h"</span>
+
+<span class="cp">#define _XTAL_FREQ 4000000UL</span>
+
+<span class="c1">// Linear actuator control pins</span>
+<span class="cp">#define EXTEND  LATFbits.LATF0</span>
+<span class="cp">#define RETRACT LATFbits.LATF1</span>
+
+<span class="c1">// Stop the linear actuator</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Actuator_Stop</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">EXTEND</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">RETRACT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Extend the linear actuator</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Actuator_Extend</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Actuator_Stop</span><span class="p">();</span>
+<span class="w">    </span><span class="n">__delay_ms</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">EXTEND</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">RETRACT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Retract the linear actuator</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Actuator_Retract</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Actuator_Stop</span><span class="p">();</span>
+<span class="w">    </span><span class="n">__delay_ms</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">EXTEND</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">RETRACT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">SYSTEM_Initialize</span><span class="p">();</span>
+
+<span class="w">    </span><span class="c1">// Configure RF0 and RF1 as digital outputs</span>
+<span class="w">    </span><span class="n">ANSELFbits</span><span class="p">.</span><span class="n">ANSELF0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ANSELFbits</span><span class="p">.</span><span class="n">ANSELF1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">Actuator_Stop</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">TRISFbits</span><span class="p">.</span><span class="n">TRISF0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">TRISFbits</span><span class="p">.</span><span class="n">TRISF1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Extend actuator</span>
+<span class="w">        </span><span class="n">Actuator_Extend</span><span class="p">();</span>
+<span class="w">        </span><span class="n">__delay_ms</span><span class="p">(</span><span class="mi">3000</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// Stop actuator</span>
+<span class="w">        </span><span class="n">Actuator_Stop</span><span class="p">();</span>
+<span class="w">        </span><span class="n">__delay_ms</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// Retract actuator</span>
+<span class="w">        </span><span class="n">Actuator_Retract</span><span class="p">();</span>
+<span class="w">        </span><span class="n">__delay_ms</span><span class="p">(</span><span class="mi">3000</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// Stop actuator</span>
+<span class="w">        </span><span class="n">Actuator_Stop</span><span class="p">();</span>
+<span class="w">        </span><span class="n">__delay_ms</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="code-explanation">Code Explanation</h2>
+<p>The program initializes the microcontroller and configures RF0 and RF1 as digital outputs. Three separate functions control the extension, retraction, and stopping of the linear actuator.</p>
+<p>A short delay is implemented before changing the actuator's direction to prevent immediate switching between operating states.</p>
+<h2 id="expected-operation">Expected Operation</h2>
+<p>The demonstration program follows the sequence below:</p>
+<ol>
+<li>Extend the linear actuator for three seconds.</li>
+<li>Stop the actuator for one second.</li>
+<li>Retract the linear actuator for three seconds.</li>
+<li>Stop the actuator for one second.</li>
+<li>Repeat the sequence.</li>
+</ol>
+<p>This sequence is intended to demonstrate the folding and resetting motion of the actuator subsystem.</p>
+<h2 id="system-integration">System Integration</h2>
+<p>The actuator subsystem is responsible for controlling the longer folding panel of the automated laundry folding device. The extension and retraction functions provide the foundation for integrating actuator control into the team's overall folding sequence.</p>
 
 
 
