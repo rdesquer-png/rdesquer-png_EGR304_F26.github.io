@@ -7,13 +7,13 @@ title: PCB Design
 
 ## Overview
 
-This section documents the printed circuit board (PCB) design for my individual subsystem of the automated laundry folding device. The PCB was designed using KiCad and includes the electrical connections and components required for subsystem operation.
+This section documents the updated printed circuit board (PCB) design for my individual subsystem of the automated laundry folding device. The PCB was designed using KiCad and includes the electrical connections and components required to control the linear actuator.
 
 ## PCB Layout
 
-The PCB was designed using two copper layers for component connections and signal routing.
+The PCB uses two copper layers for component connections and signal routing.
 
-### PCB Design
+### Final PCB Design
 
 ![PCB Layout](PCB_Final.png)
 
@@ -21,22 +21,18 @@ The PCB was designed using two copper layers for component connections and signa
 
 ## Design Rules Check (DRC)
 
-The PCB design was verified using KiCad's Design Rules Checker. The final check reported zero errors and zero unconnected items, with three silkscreen clearance warnings.
-
-[View DRC Confirmation](DRC_Confirmation.pdf)
+The updated PCB was designed using KiCad's design rules. Final verification results are pending documentation.
 
 ## ECAD Project Files
-
-The complete KiCad project files are available below.
 
 [Download ECAD Project](ECAD_Project.zip)
 
 ## Gerber Manufacturing Files
 
-The Gerber and drill files required for PCB manufacturing are included in the following archive.
+The updated Gerber and drill files required for PCB manufacturing are included in the following archive.
 
-[Download Gerber Files](gerber_files.zip.zip)
+[Download Final Manufacturing Files](PCB_Final_Manufacturing.zip)
 
-## Manufacturing Pre-Check
+## Hardware Verification
 
-The Gerber files were uploaded to JLCDFM for manufacturing verification. The DFM operation did not complete successfully, so a validated analysis report is not yet available.
+Physical hardware verification is pending.
